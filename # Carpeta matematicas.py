@@ -1,2 +1,0 @@
-# Carpeta matematicas
-print("rouche")

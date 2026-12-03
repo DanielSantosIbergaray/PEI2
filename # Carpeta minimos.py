@@ -1,2 +1,0 @@
-# Carpeta minimos
-print("print")
