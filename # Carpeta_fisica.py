@@ -1,2 +1,0 @@
-# Carpeta fisica
-print("euler")
