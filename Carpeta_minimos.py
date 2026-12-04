@@ -11,6 +11,211 @@ from scipy.interpolate import lagrange
 from scipy.integrate import quad
 
 
+###############################################################
+# funciones basicas de algebra lineal
+###############################################################
+
+
+def my_matmul(A: ndarray, B: ndarray) -> ndarray:                     # producto matricial
+
+
+    if len(A.shape) == 2 and len(B.shape) == 2:
+        ma, na = A.shape
+        mb, nb = B.shape
+
+        if na != mb:
+            raise ValueError("Dimensiones no correctas")
+
+        C = zeros((ma, nb))
+        for m in range(ma):
+            for n in range(nb):
+                C[m, n] = sum(A[m, :] * B[:, n])
+
+        return C
+
+    elif len(A.shape) == 1 and len(B.shape) == 1:
+        return my_dot(A, B)
+
+    elif  len(A.shape) == 2 and len(B.shape) == 1:
+        ma = A.shape[0]
+        c = zeros(ma)
+        for i in range(ma):
+            c[i] = my_dot(A[i, :], B)
+        return c 
+
+    elif  len(A.shape) == 1 and len(B.shape) == 2:
+            nb = B.shape[1]
+            c = zeros(nb)
+            for i in range(nb):
+                c[i] = my_dot(A, B[:, i],)
+            return c
+
+def my_dot(a: ndarray, b:ndarray) -> float:                        # producto escalar
+    if len(a) != len(b):
+        raise ValueError("Dimensiones no correctas")
+    return sum(a[i] * b[i] for i in range(len(a)))
+
+def my_transpose(A: ndarray) -> ndarray:                               # trasponer matriz
+    m, n = A.shape
+    At = zeros((n, m))
+    for i in range(m):
+        At[:, i] = A[i, :]
+    return At
+
+
+
+def my_matpower(A: ndarray, n: int) -> ndarray:              # potencia de matrices
+    if A.shape[0] != A.shape[1]:
+        raise ValueError("La matriz no es cuadrada")
+    
+    if n == 0:
+        I = zeros(A.shape)
+        for i in range(A.shape[0]):
+            I[i, i] = 1
+        return I
+
+    elif n == 1:
+        return A
+
+    elif n > 1:
+        return my_matmul(A, my_matpower(A, n-1))
+
+    elif n == -1:
+        if det(A) == 0:
+            raise ValueError("Matriz singular")
+        return my_inverse(A)
+
+    elif n < -1:
+        if det(A) == 0:
+            raise ValueError("Matriz singular")
+        A_inv = my_inverse(A)
+        return my_matmul(A_inv, my_matpower(A_inv, - n - 1))
+
+
+
+def my_inverse(B: ndarray) -> ndarray:    # de los productores de gauss-jordan, matriz inversa
+
+    if det(B) == 0:
+        raise ValueError("Matriz singular")
+    elif B.shape[0] != B.shape[1]:
+        raise ValueError("Matriz no cuadrada")
+
+    m = B.shape[0]                          # construir una identidad
+    I = zeros(B.shape)
+    for i in range(m):
+        I[i, i] = 1
+
+    A = zeros((m, 2*m))                     # concateno
+    for j in range(m):
+        A[:, j] = B[:, j]
+
+    for j in range(m, 2*m):                            
+        A[:, j] = I[:, j - m]
+
+    if A[0, 0] == 0:                                            # cambiar 1er pivote si es 0
+        for I in range(1, m):
+            if A[I, 0] != 0:
+                Apivote = A[I, :].copy()
+                filapivote = I
+            A[filapivote, :] = A[0, :]
+            A[0, :] = Apivote
+            break
+
+    for i in range(0, m):                                                 # triangular superior
+        for k in range(i+1, m):
+            c = A[k, i] / A[i, i]
+            A[k, :] = A[k, :] - c * A[i, :]
+            print(A)
+
+        if i < m-1 and A[i+1, i+1] == 0:                           # cambiar pivote si es 0 
+            print("Pivote nulo, cambiando filas")
+            for I in range(i+1, m):
+                if A[I, i+1] != 0:
+                    Apivote = A[I, :].copy()
+                    filapivote = I
+                    break
+            A[filapivote, :] = A[i+1, :]
+            A[i+1, :] = Apivote
+            
+        print(A)
+            
+    for i in range(m-1, -1, -1):                                           # diagonal
+        for k in range(i-1, -1, -1):
+            c = A[k, i] / A[i, i]
+            A[k, :] = A[k, :] - c * A[i, :]
+            print(A)
+
+
+    for i in range(m):                                                      # identidad
+        if A[i, i] != 1:
+            A [i, :] = A[i, :] / A[i, i]
+
+    A_inverse = zeros((m, m))
+
+    for j in range(m):
+        A_inverse[:, j] = A[:, j + m]
+
+
+    return A_inverse
+
+
+def my_trace(A) -> float:                   # traza
+    m, n = A.shape
+    if m != n:
+        raise ValueError("Matriz no cuadrada")
+    return sum(A[i, i] for i in range(m))
+
+
+def my_det(A: ndarray) -> float:                               # determinante
+    
+    eps = 10**-15
+    m, n = A.shape
+    if m != n:
+        raise ValueError("Matriz no cuadrada")
+    
+    if m == 1:
+        return A[0, 0]
+
+
+    if abs(A[0, 0]) < eps:                                            # cambiar 1er pivote si es 0
+        for I in range(1, m):
+            if abs(A[I, 0]) < eps:
+                Apivote = A[I, :].copy()
+                filapivote = I
+            A[filapivote, :] = A[0, :]
+            A[0, :] = Apivote
+            break
+        else:
+            return 0
+    
+    for i in range(0, m):                                                 # triangular superior
+        for k in range(i+1, m):
+            c = A[k, i] / A[i, i]
+            A[k, :] = A[k, :] - c * A[i, :]
+            print(A)
+
+        if i < m-1 and abs(A[i+1, i+1]) < eps:                           # cambiar pivote si es 0 
+            print("Pivote nulo, cambiando filas")
+            for I in range(i+1, m):
+                if abs(A[I, i+1]) > eps:
+                    Apivote = A[I, :].copy()
+                    filapivote = I
+                    break
+            else:
+                return 0
+            A[filapivote, :] = A[i+1, :]
+            A[i+1, :] = Apivote
+            
+        print(A)
+            
+    for i in range(m-1, -1, -1):                                           # diagonal
+        for k in range(i-1, -1, -1):
+            c = A[k, i] / A[i, i]
+            A[k, :] = A[k, :] - c * A[i, :]
+            print(A)
+
+    return prod(A[i, i] for i in range(m))
+
 
 ##################################################
 #  Sistemas de ecuaciones lineales
@@ -279,11 +484,11 @@ def ajuste(x: ndarray, y: ndarray, n: int) -> Callable[[float], float]:
 
     elif m == n + 1:
         print("El numero de condicion de la matriz de coeficientes es ", cond(my_vander(x, n)))              
-        a = solve(my_vander(x, n), y)
+        a = my_LU(my_vander(x, n), y)
 
     else:
-        print("El numero de condicion de la matriz de coeficientes es ", cond(matmul(transpose(my_vander(x, n)), my_vander(x, n))))  
-        a = solve( matmul(transpose(my_vander(x, n)), my_vander(x, n)), matmul(transpose(my_vander(x, n)), y) )
+        print("El numero de condicion de la matriz de coeficientes es ", cond(my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n))))  
+        a = my_LU( my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n)), my_matmul(my_transpose(my_vander(x, n)), y) )
 
     print("Coeficientes del polinomio, en orden creciente = ", a)
 
@@ -418,210 +623,6 @@ def my_derivative_cuadratic (xn:ndarray, yn:ndarray):
     d2 [1:-1] = (yn [: -2] -2 * yn [1: -1] + yn [2:]) / (delta_x)**2
 
     return d1, d2
-
-###############################################################
-# funciones basicas de algebra lineal
-###############################################################
-
-def my_matmul(A: ndarray, B: ndarray) -> ndarray:                     # producto matricial
-
-
-    if len(A.shape) == 2 and len(B.shape) == 2:
-        ma, na = A.shape
-        mb, nb = B.shape
-
-        if na != mb:
-            raise ValueError("Dimensiones no correctas")
-
-        C = zeros((ma, nb))
-        for m in range(ma):
-            for n in range(nb):
-                C[m, n] = sum(A[m, :] * B[:, n])
-
-        return C
-
-    elif len(A.shape) == 1 and len(B.shape) == 1:
-        return my_dot(A, B)
-
-    elif  len(A.shape) == 2 and len(B.shape) == 1:
-        ma = A.shape[0]
-        c = zeros(ma)
-        for i in range(ma):
-            c[i] = my_dot(A[i, :], B)
-        return c 
-
-    elif  len(A.shape) == 1 and len(B.shape) == 2:
-            nb = B.shape[1]
-            c = zeros(nb)
-            for i in range(nb):
-                c[i] = my_dot(A, B[:, i],)
-            return c
-
-def my_dot(a: ndarray, b:ndarray) -> float:                        # producto escalar
-    if len(a) != len(b):
-        raise ValueError("Dimensiones no correctas")
-    return sum(a[i] * b[i] for i in range(len(a)))
-
-def my_transpose(A: ndarray) -> ndarray:                               # trasponer matriz
-    m, n = A.shape
-    At = zeros((n, m))
-    for i in range(m):
-        At[:, i] = A[i, :]
-    return At
-
-
-
-def my_matpower(A: ndarray, n: int) -> ndarray:              # potencia de matrices
-    if A.shape[0] != A.shape[1]:
-        raise ValueError("La matriz no es cuadrada")
-    
-    if n == 0:
-        I = zeros(A.shape)
-        for i in range(A.shape[0]):
-            I[i, i] = 1
-        return I
-
-    elif n == 1:
-        return A
-
-    elif n > 1:
-        return my_matmul(A, my_matpower(A, n-1))
-
-    elif n == -1:
-        if det(A) == 0:
-            raise ValueError("Matriz singular")
-        return my_inverse(A)
-
-    elif n < -1:
-        if det(A) == 0:
-            raise ValueError("Matriz singular")
-        A_inv = my_inverse(A)
-        return my_matmul(A_inv, my_matpower(A_inv, - n - 1))
-
-
-
-def my_inverse(B: ndarray) -> ndarray:    # de los productores de gauss-jordan, matriz inversa
-
-    if det(B) == 0:
-        raise ValueError("Matriz singular")
-    elif B.shape[0] != B.shape[1]:
-        raise ValueError("Matriz no cuadrada")
-
-    m = B.shape[0]                          # construir una identidad
-    I = zeros(B.shape)
-    for i in range(m):
-        I[i, i] = 1
-
-    A = zeros((m, 2*m))                     # concateno
-    for j in range(m):
-        A[:, j] = B[:, j]
-
-    for j in range(m, 2*m):                            
-        A[:, j] = I[:, j - m]
-
-    if A[0, 0] == 0:                                            # cambiar 1er pivote si es 0
-        for I in range(1, m):
-            if A[I, 0] != 0:
-                Apivote = A[I, :].copy()
-                filapivote = I
-            A[filapivote, :] = A[0, :]
-            A[0, :] = Apivote
-            break
-
-    for i in range(0, m):                                                 # triangular superior
-        for k in range(i+1, m):
-            c = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - c * A[i, :]
-            print(A)
-
-        if i < m-1 and A[i+1, i+1] == 0:                           # cambiar pivote si es 0 
-            print("Pivote nulo, cambiando filas")
-            for I in range(i+1, m):
-                if A[I, i+1] != 0:
-                    Apivote = A[I, :].copy()
-                    filapivote = I
-                    break
-            A[filapivote, :] = A[i+1, :]
-            A[i+1, :] = Apivote
-            
-        print(A)
-            
-    for i in range(m-1, -1, -1):                                           # diagonal
-        for k in range(i-1, -1, -1):
-            c = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - c * A[i, :]
-            print(A)
-
-
-    for i in range(m):                                                      # identidad
-        if A[i, i] != 1:
-            A [i, :] = A[i, :] / A[i, i]
-
-    A_inverse = zeros((m, m))
-
-    for j in range(m):
-        A_inverse[:, j] = A[:, j + m]
-
-
-    return A_inverse
-
-
-def my_trace(A) -> float:                   # traza
-    m, n = A.shape
-    if m != n:
-        raise ValueError("Matriz no cuadrada")
-    return sum(A[i, i] for i in range(m))
-
-
-def my_det(A: ndarray) -> float:                               # determinante
-    
-    eps = 10**-15
-    m, n = A.shape
-    if m != n:
-        raise ValueError("Matriz no cuadrada")
-    
-    if m == 1:
-        return A[0, 0]
-
-
-    if abs(A[0, 0]) < eps:                                            # cambiar 1er pivote si es 0
-        for I in range(1, m):
-            if abs(A[I, 0]) < eps:
-                Apivote = A[I, :].copy()
-                filapivote = I
-            A[filapivote, :] = A[0, :]
-            A[0, :] = Apivote
-            break
-        else:
-            return 0
-    
-    for i in range(0, m):                                                 # triangular superior
-        for k in range(i+1, m):
-            c = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - c * A[i, :]
-            print(A)
-
-        if i < m-1 and abs(A[i+1, i+1]) < eps:                           # cambiar pivote si es 0 
-            print("Pivote nulo, cambiando filas")
-            for I in range(i+1, m):
-                if abs(A[I, i+1]) > eps:
-                    Apivote = A[I, :].copy()
-                    filapivote = I
-                    break
-            else:
-                return 0
-            A[filapivote, :] = A[i+1, :]
-            A[i+1, :] = Apivote
-            
-        print(A)
-            
-    for i in range(m-1, -1, -1):                                           # diagonal
-        for k in range(i-1, -1, -1):
-            c = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - c * A[i, :]
-            print(A)
-
-    return prod(A[i, i] for i in range(m))
 
 
 #####################################################################
