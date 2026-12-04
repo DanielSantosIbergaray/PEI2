@@ -53,10 +53,10 @@ print(r(0) - s(0))
 print("\n Verificacion my_newton \n")
 
 def T(t: float) -> float:
-    return 15- 0.05*t- 0.001*(t**2) + 2e-5*(t**3)
+    return 15- 0.05*t- 0.001*(t**2) - 2e-5*(t**3)
 
 def Tprima(t: float) -> float:
-    return -0.05 - 0.002*t + 6e-5*(t**2)
+    return -0.05 - 0.002*t - 6e-5*(t**2)
 
 def F(t: float) -> float:
     return T(t) + 10

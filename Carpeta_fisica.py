@@ -28,11 +28,64 @@ altitud_cruda = array([500, 650, 820, 1050, 1280, 1500, 1790, 2100, 2350,
 #######################################################
 
 coeficientes_calibracion = my_LU(voltajes_anemometro, viento_referencia)
-print(coeficientes_calibracion)
+# print(coeficientes_calibracion)
 
 
 
 
 #######################################################
-# Apartado 1: Calibracion del anemometro
+# Apartado 2: Calibracion barometrica
 #######################################################
+
+voltaje_ln_presion = ajuste(v_sensor, ln_presion, 1)
+# print(voltaje_ln_presion(0))
+
+
+
+
+#######################################################
+# Apartado 3: Reconstruccion de la trayectoria
+#######################################################
+
+# Vector de 200 instantes entre 0 y 145 segundos
+t_reg = array([0.725 * i for i in range(0, 200)])
+
+h_reg = interpolacion_lineal(t_telemetria, altitud_cruda, t_reg)
+# print(h_reg)
+
+
+
+
+#######################################################
+# Apartado 4: Deteccion de la tropopausa
+#######################################################
+
+def T(t: float) -> float:
+    return 15 - 0.05*t -0.001 * (t**2) - 2 * (10**-5) * (t**3)
+
+def T_prima(t: float) -> float:
+    return -0.05 - 0.002 * t - 6  * (10**-5) * (t**2)
+
+t_crit = my_newton(T, T_prima, 5, -10)
+# print(t_crit)
+
+
+
+
+#######################################################
+# Apartado 5: Perfil de velocidad ascensorial
+#######################################################
+
+v_z = my_derivative_cuadratic(t_reg, h_reg)[0]
+# print(v_z)
+
+
+
+
+#######################################################
+# Apartado 6: Consumo energetico
+#######################################################
+
+potencia = 5 + 0.1 * v_z + 0.02 * t_reg
+energia = my_integral(t_reg, potencia, 1)
+# print(energia)

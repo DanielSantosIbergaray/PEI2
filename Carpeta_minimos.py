@@ -217,6 +217,22 @@ def my_det(A: ndarray) -> float:                               # determinante
     return prod(A[i, i] for i in range(m))
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ##################################################
 #  Sistemas de ecuaciones lineales
 ##################################################
@@ -466,6 +482,21 @@ def my_LU (A, b):
     return x 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ####################################################################
 # ajuste de datos, vandermonde
 ####################################################################
@@ -529,6 +560,21 @@ def int_lag(x: ndarray, y: ndarray) -> Callable[[float], float]:
     return func
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ####################################################################
 # intergales: riemann, trapecio, simpson
 ####################################################################
@@ -565,6 +611,21 @@ def my_integral(x:ndarray, f:ndarray, q:int) -> float:
 
     else:
         raise ValueError("Grado de interpolacion no valido")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -623,6 +684,19 @@ def my_derivative_cuadratic (xn:ndarray, yn:ndarray):
     d2 [1:-1] = (yn [: -2] -2 * yn [1: -1] + yn [2:]) / (delta_x)**2
 
     return d1, d2
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 #####################################################################

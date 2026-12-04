@@ -214,6 +214,23 @@ def my_det(A: ndarray) -> float:                               # determinante
     return prod(A[i, i] for i in range(m))
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ##################################################
 #  Sistemas de ecuaciones lineales
 ##################################################
@@ -270,6 +287,14 @@ def my_LU (A, b):
     return x 
 
 
+
+
+
+
+
+
+
+
 ####################################################################
 # ajuste de datos, vandermonde
 ####################################################################
@@ -320,6 +345,17 @@ def interpolacion_lineal (xn:ndarray, yn:ndarray, x:ndarray):
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 ####################################################################
 # intergales: riemann, trapecio, simpson
 ####################################################################
@@ -359,6 +395,18 @@ def my_integral(x:ndarray, f:ndarray, q:int) -> float:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 ###############################################################
 # derivadas con polinomio de lagrange
 ###############################################################
@@ -383,6 +431,19 @@ def my_derivative_cuadratic (xn:ndarray, yn:ndarray):
     d2 [1:-1] = (yn [: -2] -2 * yn [1: -1] + yn [2:]) / (delta_x)**2
 
     return d1, d2
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #####################################################################
 # ceros de funcion
