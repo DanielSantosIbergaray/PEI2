@@ -13,7 +13,6 @@ from scipy.integrate import quad
 # funciones basicas de algebra lineal
 ###############################################################
 
-
 def my_matmul(A: ndarray, B: ndarray) -> ndarray:                     # producto matricial
 
 
@@ -302,11 +301,6 @@ def ajuste(x: ndarray, y: ndarray, n: int) -> Callable[[float], float]:
 
     return func
 
-
-x = array([0,1,2,3,4])
-y = array([1,2,0,5,3])
-f = ajuste(x, y, 1)
-print(f(0))
 
 ###################################################################### lagrange (interpolacion)
 

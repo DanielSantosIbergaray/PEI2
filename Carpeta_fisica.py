@@ -1,5 +1,10 @@
 # Carpeta fisica
 from numpy import array
+from Carpeta_matematicas import my_LU, my_derivative_cuadratic, my_det, my_dot, my_integral, my_inverse, my_matmul, my_newton, my_matpower, my_trace, my_transpose, my_vander, ajuste, interpolacion_lineal
+
+#######################################################
+# Datos de la sonda
+#######################################################
 
 # 1. Matriz de calibracion del anemometro 3D (Voltajes)
 # y vector de velocidades de viento de referencia (m/s)
@@ -18,3 +23,16 @@ altitud_cruda = array([500, 650, 820, 1050, 1280, 1500, 1790, 2100, 2350,
 # 6. Datos de consumo de potencia del calefactor de a bordo (W) en el tiempo
 # (Se calculara a partir de los tiempos interpolados en el apartado 3)
 
+#######################################################
+# Apartado 1: Calibracion del anemometro
+#######################################################
+
+coeficientes_calibracion = my_LU(voltajes_anemometro, viento_referencia)
+print(coeficientes_calibracion)
+
+
+
+
+#######################################################
+# Apartado 1: Calibracion del anemometro
+#######################################################
