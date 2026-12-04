@@ -311,15 +311,12 @@ def ajuste(x: ndarray, y: ndarray, n: int) -> Callable[[float], float]:
     if m <= n:
         raise ValueError("Faltan datos para el grado dado")
 
-    elif m == n + 1:
-        print("El numero de condicion de la matriz de coeficientes es ", cond(my_vander(x, n)))              
+    elif m == n + 1:              
         a = my_LU(my_vander(x, n), y)
 
     else:
-        print("El numero de condicion de la matriz de coeficientes es ", cond(my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n))))  
         a = my_LU( my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n)), my_matmul(my_transpose(my_vander(x, n)), y) )
 
-    print("Coeficientes del polinomio, en orden creciente = ", a)
 
     def func(x: float) -> float:
         return sum( a[i] * x**i for i in range(len(a)) )
@@ -363,25 +360,22 @@ def interpolacion_lineal (xn:ndarray, yn:ndarray, x:ndarray):
 def my_integral(x:ndarray, f:ndarray, q:int) -> float:
 
     if q == 0:
-        print("Suma de Riemann")
-        n = len(x)
+        n = len(x)                                        # riemann
         deltax = x[1] - x[0]
         return (deltax) * ( sum( f[i] for i in range(0, n-1) ) )
 
 
 
     elif q == 1:
-        print("Metodo de trapecios")
-        n = len(x)
+        n = len(x)                                   # trapecios
         deltax = x[1] - x[0]
         return (deltax) * (1/2) * ( f[0] + f[n-1] + 2 * sum( f[i] for i in range(1, n-1) ) )
  
 
 
     elif q == 2:
-        print("Metodo de Simpson")
 
-        if len(x) % 2 != 0:
+        if len(x) % 2 != 0:                                # simpson
             n = len(x)
             deltax = x[1] - x[0]
             return (deltax) * (1/3) * ( f[0] + f[n-1] + (4 * sum(f[i] for i in range(1, n-1) if (i % 2) != 0)) + (2 * sum(f[i] for i in range(1, n-1) if i % 2 == 0)))
@@ -459,7 +453,6 @@ def my_newton(f: Callable[[float], float], fprime: Callable[[float], float], x0:
     while n_iter < 100:
 
         n_iter += 1
-        print(n_iter)
 
         x2 = x1 - (f(x1) - y) / fprime(x1)
 

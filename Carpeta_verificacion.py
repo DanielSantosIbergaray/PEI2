@@ -20,7 +20,7 @@ print(solve(voltajes_anemometro, viento_referencia))
 b1 = my_LU(voltajes_anemometro, viento_referencia)
 b2 = solve(voltajes_anemometro, viento_referencia)
 
-print(b1 - b2)
+print("La diferencia es = ", b1 - b2)
 
 
 
@@ -42,7 +42,7 @@ def r(x: float) -> float:
 print(r(0))
 print(s(0))
 
-print(r(0) - s(0))
+print("La diferencia es = ", r(0) - s(0))
 
 
 
@@ -66,7 +66,7 @@ print(fsolve(F, -50))
 
 s1 = my_newton(T, Tprima, -50, -10)
 s2 = fsolve(F, -50)
-print(s1 - s2)
+print("La diferencia es = ", s1 - s2)
 
 
 
@@ -87,7 +87,7 @@ f = interp1d(t_telemetria, altitud_cruda, kind="linear")
 altitudesverificadas = f(t_deseados)
 print(f(t_deseados))
 
-print(f(t_deseados) - altitudes)
+print("La diferencia es = ", f(t_deseados) - altitudes)
 
 
 
@@ -100,7 +100,7 @@ print("\n Verificacion my_derivativ_cuadratic \n")
 print(my_derivative_cuadratic(t_deseados, altitudes)[0])
 print(gradient(altitudes, t_deseados))
 
-print(my_derivative_cuadratic(t_deseados, altitudes)[0] - gradient(altitudes, t_deseados) )
+print("La diferencia es = ", my_derivative_cuadratic(t_deseados, altitudes)[0] - gradient(altitudes, t_deseados) )
 velocidad = my_derivative_cuadratic(t_deseados, altitudes)[0]
 
 
@@ -118,4 +118,4 @@ print(trapezoid(Potencia, t_deseados))
 
 e1 = my_integral(t_deseados, Potencia, 1)
 e2 = trapezoid(Potencia, t_deseados)
-print(e1 - e2)
+print("La diferencia es = ", e1 - e2)
