@@ -241,7 +241,10 @@ def my_det(A: ndarray) -> float:                               # determinante
 
 
 def my_LU (A, b):
-    print("Numero de condicion de la matriz = ", cond(A))    
+    
+    if cond(A) > 1e6:
+        raise ValueError ("Matriz mal condicionada")
+
     N = len (b)
     L, U = zeros ((N,N)), zeros ((N,N))
     b_prime = zeros (N)

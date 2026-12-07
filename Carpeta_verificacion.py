@@ -8,7 +8,7 @@ from scipy.interpolate import interp1d
 #############################################
 # Verificacion de LU con solve de numpy
 
-print("\n Verificacion my_LU \n")
+print("\n \n Verificacion my_LU \n \n")
 
 voltajes_anemometro = array([[1.2, 0.3, 0.1], [0.2, 1.5, 0.4], [0.1, 0.2,
 1.1]])
@@ -28,7 +28,7 @@ print("La diferencia es = ", b1 - b2)
 ##########################################
 # Verificacion de la regresion lineal
 
-print("\n Verificacion ajuste \n")
+print("\n \n Verificacion ajuste \n \n")
 
 v_sensor = array([0.5, 1.2, 2.0, 2.8, 3.5, 4.1, 5.0])
 ln_presion = array([11.5, 10.8, 9.9, 9.1, 8.2, 7.5, 6.4])
@@ -50,7 +50,7 @@ print("La diferencia es = ", r(0) - s(0))
 #########################################################
 # Verificacion ecuacion no lineal
 
-print("\n Verificacion my_newton \n")
+print("\n \n Verificacion my_newton \n \n")
 
 def T(t: float) -> float:
     return 15- 0.05*t- 0.001*(t**2) - 2e-5*(t**3)
@@ -74,7 +74,7 @@ print("La diferencia es = ", s1 - s2)
 #######################################################
 # Verificacion interpolacion
 
-print("\n Verificacion interpolacion_lineal \n")
+print("\n \n Verificacion interpolacion_lineal \n \n")
 
 t_telemetria = array([0, 12, 25, 43, 58, 71, 89, 105, 120, 145])
 altitud_cruda = array([500, 650, 820, 1050, 1280, 1500, 1790, 2100, 2350, 2800])
@@ -95,7 +95,7 @@ print("La diferencia es = ", f(t_deseados) - altitudes)
 #######################################################
 # Verificacion derivadas
 
-print("\n Verificacion my_derivativ_cuadratic \n")
+print("\n \n Verificacion my_derivativ_cuadratic \n \n")
 
 print(my_derivative_cuadratic(t_deseados, altitudes)[0])
 print(gradient(altitudes, t_deseados))
@@ -109,7 +109,7 @@ velocidad = my_derivative_cuadratic(t_deseados, altitudes)[0]
 #######################################################
 # Verificacion integrales
 
-print("\n Verificacion my_integral \n")
+print("\n \n Verificacion my_integral \n \n")
 
 Potencia = 5 + 0.1*velocidad + 0.02*t_deseados
 
