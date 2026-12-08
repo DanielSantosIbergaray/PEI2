@@ -11,7 +11,6 @@ from Carpeta_matematicas import (my_LU, my_matmul, ajuste, interpolacion_lineal,
 
 
 
-
 # ===================== DATOS DEL ENUNCIADO =====================
 voltajes_anemometro = array([[1.2, 0.3, 0.1], [0.2, 1.5, 0.4], [0.1, 0.2, 1.1]])
 viento_referencia = array([15.5, -5.2, 3.1])
@@ -19,12 +18,11 @@ v_sensor = array([0.5, 1.2, 2.0, 2.8, 3.5, 4.1, 5.0])
 ln_presion = array([11.5, 10.8, 9.9, 9.1, 8.2, 7.5, 6.4])
 t_telemetria = array([0, 12, 25, 43, 58, 71, 89, 105, 120, 145])
 altitud_cruda = array([500, 650, 820, 1050, 1280, 1500, 1790, 2100, 2350, 2800])
-COEF_T3 = -2e-5
+COEF_T3 = -2e-5         # el profesor confirmó el signo: -2e-5 · t³  (t_crit ≈ 86.9 s)
 T = lambda t: 15 - 0.05 * t - 0.001 * t ** 2 + COEF_T3 * t ** 3
 APARTADO_4_ACTIVO = True
 Tprima = lambda t: -0.05 - 0.002 * t + 3 * COEF_T3 * t ** 2     # T'(t), la necesita Newton
 T_INICIAL, T0_NEWTON = -10.0, 72.5     # T0_NEWTON: mitad del vuelo como semilla
-
 
 
 
@@ -46,11 +44,10 @@ energia = my_integral(t_reg, potencia, 1)
 
 
 
-
 # ===================== FIGURA =====================
-plt.rcParams.update({"font.size": 15, "axes.titlesize": 21, "axes.titleweight": "bold", "axes.titlepad": 14,
+plt.rcParams.update({"font.size": 30, "axes.titlesize": 21, "axes.titleweight": "bold", "axes.titlepad": 14,
                      "axes.labelsize": 17, "xtick.labelsize": 15, "ytick.labelsize": 15,
-                     "legend.fontsize": 15, "lines.linewidth": 2.8, "lines.markersize": 10})
+                     "legend.fontsize": 17, "lines.linewidth": 2.8, "lines.markersize": 10})
 COLOR_FONDO = "#dce8f2"     
 COLOR_GRAFICA = "#f5f9fc"   
 fig = plt.figure(figsize=(14, 8.2), facecolor=COLOR_FONDO)
@@ -82,7 +79,7 @@ except TypeError:
         et.set_color(TXT_PANEL)
 slider = Slider(ax_slider, "T crítica (°C)", -20, 0, valinit=T_INICIAL, valstep=0.1)
 slider.label.set_fontsize(16); slider.valtext.set_fontsize(16)
-texto = ax_texto.text(0.0, 1.0, "", va="top", ha="left", fontsize=15, family="monospace", linespacing=1.45,
+texto = ax_texto.text(0.0, 1.0, "", va="top", ha="left", fontsize=20, family="monospace", linespacing=1.45,
                       transform=ax_texto.transAxes)
 
 
