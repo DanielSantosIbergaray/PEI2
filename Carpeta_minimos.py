@@ -510,7 +510,6 @@ def my_linspace(a: float, b:float, n:int) -> ndarray:
         t[i] = a + i * d
     return t
 
-print(my_linspace(2, 3, 3))
 
 
 ##################################################################### vandermonde (en este caso lo usamos para regresion lineal)
