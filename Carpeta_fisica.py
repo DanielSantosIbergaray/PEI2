@@ -1,6 +1,6 @@
 # Carpeta fisica
 from numpy import array, linspace
-from Carpeta_matematicas import my_LU, my_derivative_cuadratic, my_det, my_dot, my_integral, my_inverse, my_matmul, my_newton, my_matpower, my_trace, my_transpose, my_vander, ajuste, interpolacion_lineal
+from Carpeta_matematicas import my_linspace, my_LU, my_derivative_cuadratic, my_det, my_dot, my_integral, my_inverse, my_matmul, my_newton, my_matpower, my_trace, my_transpose, my_vander, ajuste, interpolacion_lineal
 
 
 
@@ -40,7 +40,7 @@ n_ajuste, m_ajuste = f_ajuste(0.0), f_ajuste(1.0) - f_ajuste(0.0)
 
 E_ajuste = ((f_ajuste(v_sensor) - ln_presion) ** 2).sum()
 
-t_reg = linspace(0, 145, 200)
+t_reg = my_linspace(0, 145, 200)
 
 h_reg = interpolacion_lineal(t_telemetria, altitud_cruda, t_reg)
 

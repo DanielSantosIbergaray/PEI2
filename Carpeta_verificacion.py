@@ -1,5 +1,5 @@
 # Carpeta verificacion
-from Carpeta_matematicas import my_LU, my_derivative_cuadratic, my_det, my_dot, my_integral, my_inverse, my_matmul, my_newton, my_matpower, my_trace, my_transpose, my_vander, ajuste, interpolacion_lineal
+from Carpeta_matematicas import my_linspace, my_LU, my_derivative_cuadratic, my_det, my_dot, my_integral, my_inverse, my_matmul, my_newton, my_matpower, my_trace, my_transpose, my_vander, ajuste, interpolacion_lineal
 from numpy import array, polyfit, gradient, trapezoid
 from numpy.linalg import solve
 from scipy.optimize import fsolve
@@ -79,7 +79,7 @@ print("\n \n Verificacion interpolacion_lineal \n \n")
 t_telemetria = array([0, 12, 25, 43, 58, 71, 89, 105, 120, 145])
 altitud_cruda = array([500, 650, 820, 1050, 1280, 1500, 1790, 2100, 2350, 2800])
 
-t_deseados = array([0.725*x for x in range(0, 200)])
+t_deseados = my_linspace(0, 145, 200)
 altitudes = interpolacion_lineal(t_telemetria, altitud_cruda, t_deseados)
 print(altitudes)
 

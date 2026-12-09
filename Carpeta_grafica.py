@@ -3,9 +3,9 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.widgets import RadioButtons, Slider
-from numpy import array, linspace, arange, abs
+from numpy import array, arange, abs
 
-from Carpeta_matematicas import my_matmul, my_newton, interpolacion_lineal
+from Carpeta_matematicas import my_matmul, my_newton, interpolacion_lineal, my_linspace
 
 from Carpeta_fisica import f_ajuste, c, n_ajuste, m_ajuste, E_ajuste, t_reg, h_reg, v_z, potencia, energia, T_INICIAL, voltajes_anemometro, viento_referencia, v_sensor, ln_presion, t_telemetria, altitud_cruda, APARTADO_4_ACTIVO, T, Tprima, T0_NEWTON
              
@@ -82,7 +82,7 @@ def ap1():
 
 def ap2():
     ax.plot(v_sensor, ln_presion, "o", color="#c1121f", markersize=11, label="Datos")
-    vv = linspace(0, 5.2, 100)
+    vv = my_linspace(0, 5.2, 100)
     ax.plot(vv, f_ajuste(vv), color="#2a6f97", label="Ajuste ln(P) = m·V + n")
     ax.set_xlabel("Voltaje V (V)"); ax.set_ylabel("ln(P)  [ln(Pa)]")
     ax.set_title("2. Calibración barométrica"); ax.legend()
@@ -107,7 +107,7 @@ def ap4():
         ax.set_xticks([]); ax.set_yticks([])
         escribir(["Apartado pendiente: se confirmará con el profesor el signo del término cúbico"])
         return
-    tt = linspace(0, 145, 600)
+    tt = my_linspace(0, 145, 600)
     Tc = slider.val
     ax.plot(tt, T(tt), color="#2a6f97", label="T(t)")
     ax.axhline(Tc, color="#c1121f", ls="--", label=f"T crítica = {Tc:.1f} °C")

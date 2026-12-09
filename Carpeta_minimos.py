@@ -503,6 +503,15 @@ def my_LU (A, b):
 def my_vander(x: ndarray, n: int) -> ndarray:   # en este caso, n denota el grado del polinomio
     return array( [ [x[i]**j for j in range(n+1) ] for i in range(len(x)) ] )
 
+def my_linspace(a: float, b:float, n:int) -> ndarray:
+    t = zeros(n)
+    d = ( b - a ) / ( n - 1 )
+    for i in range(n):
+        t[i] = a + i * d
+    return t
+
+print(my_linspace(2, 3, 3))
+
 
 ##################################################################### vandermonde (en este caso lo usamos para regresion lineal)
 
