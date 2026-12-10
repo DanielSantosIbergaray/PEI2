@@ -520,15 +520,21 @@ def ajuste(x: ndarray, y: ndarray, n: int) -> Callable[[float], float]:
     if m <= n:
         raise ValueError("Faltan datos para el grado dado")
 
-    elif m == n + 1:
-        print("El numero de condicion de la matriz de coeficientes es ", cond(my_vander(x, n)))              
+    elif m == n + 1:              
         a = my_LU(my_vander(x, n), y)
 
     else:
-        print("El numero de condicion de la matriz de coeficientes es ", cond(my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n))))  
-        a = my_LU( my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n)), my_matmul(my_transpose(my_vander(x, n)), y) )
+        a = my_LU(
+            my_matmul(
+                my_transpose(my_vander(x, n)),
+                my_vander(x, n)
+            ),
+            my_matmul(
+                my_transpose(my_vander(x, n)),
+                y
+            )
+        )
 
-    print("Coeficientes del polinomio, en orden creciente = ", a)
 
     def func(x: float) -> float:
         return sum( a[i] * x**i for i in range(len(a)) )

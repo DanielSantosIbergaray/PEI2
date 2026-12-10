@@ -324,7 +324,16 @@ def ajuste(x: ndarray, y: ndarray, n: int) -> Callable[[float], float]:
         a = my_LU(my_vander(x, n), y)
 
     else:
-        a = my_LU( my_matmul(my_transpose(my_vander(x, n)), my_vander(x, n)), my_matmul(my_transpose(my_vander(x, n)), y) )
+        a = my_LU(
+            my_matmul(
+                my_transpose(my_vander(x, n)),
+                my_vander(x, n)
+            ),
+            my_matmul(
+                my_transpose(my_vander(x, n)),
+                y
+            )
+        )
 
 
     def func(x: float) -> float:
