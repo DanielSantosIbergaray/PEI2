@@ -164,7 +164,7 @@ def my_trace(A) -> float:                   # traza
 
 
 def my_det(A: ndarray) -> float:                               # determinante
-    
+    signo = 1
     eps = 10**-15
     m, n = A.shape
     if m != n:
@@ -176,11 +176,12 @@ def my_det(A: ndarray) -> float:                               # determinante
 
     if abs(A[0, 0]) < eps:                                            # cambiar 1er pivote si es 0
         for I in range(1, m):
-            if abs(A[I, 0]) < eps:
+            if abs(A[I, 0]) > eps:
                 Apivote = A[I, :].copy()
                 filapivote = I
             A[filapivote, :] = A[0, :]
             A[0, :] = Apivote
+            signo = signo * -1
             break
         else:
             return 0
@@ -202,18 +203,12 @@ def my_det(A: ndarray) -> float:                               # determinante
                 return 0
             A[filapivote, :] = A[i+1, :]
             A[i+1, :] = Apivote
+            signo = signo * -1
             
         print(A)
-            
-    for i in range(m-1, -1, -1):                                           # diagonal
-        for k in range(i-1, -1, -1):
-            c = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - c * A[i, :]
-            print(A)
-
-    return prod(A[i, i] for i in range(m))
 
 
+    return signo * prod(A[i, i] for i in range(m))
 
 
 

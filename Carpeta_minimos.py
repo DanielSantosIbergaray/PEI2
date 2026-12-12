@@ -167,7 +167,7 @@ def my_trace(A) -> float:                   # traza
 
 
 def my_det(A: ndarray) -> float:                               # determinante
-    
+    signo = 1
     eps = 10**-15
     m, n = A.shape
     if m != n:
@@ -179,11 +179,12 @@ def my_det(A: ndarray) -> float:                               # determinante
 
     if abs(A[0, 0]) < eps:                                            # cambiar 1er pivote si es 0
         for I in range(1, m):
-            if abs(A[I, 0]) < eps:
+            if abs(A[I, 0]) > eps:
                 Apivote = A[I, :].copy()
                 filapivote = I
             A[filapivote, :] = A[0, :]
             A[0, :] = Apivote
+            signo = signo * -1
             break
         else:
             return 0
@@ -205,16 +206,13 @@ def my_det(A: ndarray) -> float:                               # determinante
                 return 0
             A[filapivote, :] = A[i+1, :]
             A[i+1, :] = Apivote
+            signo = signo * -1
             
         print(A)
-            
-    for i in range(m-1, -1, -1):                                           # diagonal
-        for k in range(i-1, -1, -1):
-            c = A[k, i] / A[i, i]
-            A[k, :] = A[k, :] - c * A[i, :]
-            print(A)
 
-    return prod(A[i, i] for i in range(m))
+
+    return signo * prod(A[i, i] for i in range(m))
+
 
 
 
@@ -647,7 +645,7 @@ def my_integral(x:ndarray, f:ndarray, q:int) -> float:
 # derivadas con polinomio de lagrange
 ###############################################################
 
-def my_derivative(x: ndarray, y: ndarray, q: int) -> Callable[[float], float]: # q = { 1, 2 }
+def my_derivative(x: ndarray, y: ndarray, q: int) -> ndarray: # q = { 1, 2 }
     n = len(x)
     deltax = x[1] - x[0]
 
@@ -657,22 +655,10 @@ def my_derivative(x: ndarray, y: ndarray, q: int) -> Callable[[float], float]: #
         v[0] = (y[1] - y[0]) / deltax
         v[n - 1] = (y[n - 1] - y[n - 2]) / deltax
 
-        for i in range(1, n - 1):
-            v[i] = ( (y[i + 1] - y[i]) / deltax + (y[i] - y[i - 1]) / deltax ) / 2
+        v[1:n - 1] = ((y[2:] - y[1:n - 1]) / deltax + (y[1:n - 1] - y[:n - 2]) / deltax) / 2
 
         return v
 
-    elif q == 2:
-
-        v = zeros(n)
-        v[0] = ( -3 * y[0] + 4 * y[1] - y[2]) / (2 * deltax)
-        v[n - 1] = ( y[n - 3] - 4 * y[n - 2] + 3 * y[n - 1]) / (2 * deltax)
-
-        for i in range (1, n-1):
-            v[i] = ( y[i + 1] - y[i - 1] ) / (2 * deltax)
-
-        return v
-    
     else:
         raise ValueError("Grado no valido")
 
