@@ -1,13 +1,10 @@
 # Carpeta_matematicas
 
-from numpy import array, dot, hstack, ndarray, concatenate, full, sqrt, zeros, abs, matmul, isfinite
-from numpy import vander, transpose, delete
+from numpy import array, ndarray, zeros, abs, isfinite
 from typing import Callable
-from math import sqrt, prod
-from numpy.linalg import norm, solve, cond, det, matrix_power
-from itertools import count
-from scipy.interpolate import lagrange
-from scipy.integrate import quad
+from math import prod
+from numpy.linalg import cond, det
+
 
 ###############################################################
 # funciones basicas de algebra lineal
