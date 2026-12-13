@@ -242,39 +242,28 @@ def my_jacobi(A: ndarray, b: ndarray, x1: ndarray) -> ndarray:
     print("Numero de condicion de la matriz = ", cond(A), ",tolerancia = 10**-8, limite =1000 iteraciones") 
 
     N = len(b)
-    x2 = zeros(N)
+    d = array([A[i, i] for i in range(N)])
+
     LU = zeros((N, N))
     LU[:, :] = A[:, :]
     for i in range(N):
         LU[i, i] = 0
 
-    R = zeros(N)                                            # 1a repeticion jacobi
-    R = b - matmul(LU, x1)
-    for i in range(N):
-        x2[i] = R[i] / A[i, i]
-
-    max_rep = 1000
+    x2 = (b - my_matmul(LU, x1)) / d
     rep = 1
+    max_rep = 1000
 
-    while norm(x2 - x1) > 1e-8 and rep < max_rep:               # repetir proceso en bucle
+    while norm(x2 - x1) > 1e-8 and rep < max_rep:
         x1[:] = x2[:]
-        R = b - matmul(LU, x1)
-        for i in range(N):
-                x2[i] = R[i] / A[i, i]
+        x2 = (b - my_matmul(LU, x1)) / d
+        rep += 1
 
-        rep = rep + 1
+        if not isfinite(x2).all():
+            raise ValueError("La solucion inicial dada produce divergencia")
 
-        if not isfinite(x2).all():                          # detectar divergencia
-             
-             raise ValueError("La solucion inicial dada produce divergencia")
-
-    if rep == max_rep:                                 # limite de repeticiones
-         
-         raise ValueError("La solución no converge en el maximo numero de repeticiones (1000)")
+    if rep == max_rep:
+        raise ValueError("La solucion no converge en el maximo numero de iteraciones (1000")
     
-    return x2
-
-
 
 ############################################################### gauss-jordan
 
