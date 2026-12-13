@@ -98,6 +98,8 @@ def my_inverse(B: ndarray) -> ndarray:    # de los productores de gauss-jordan, 
     elif B.shape[0] != B.shape[1]:
         raise ValueError("Matriz no cuadrada")
 
+    B = array(B, dtype=float, copy=True)    
+
     m = B.shape[0]                          # construir una identidad
     I = zeros(B.shape)
     for i in range(m):
@@ -170,6 +172,8 @@ def my_det(A: ndarray) -> float:                               # determinante
     m, n = A.shape
     if m != n:
         raise ValueError("Matriz no cuadrada")
+
+    A = array(A, dtype=float, copy=True)
     
     if m == 1:
         return A[0, 0]
@@ -238,6 +242,7 @@ def my_det(A: ndarray) -> float:                               # determinante
 def my_jacobi(A: ndarray, b: ndarray, x1: ndarray) -> ndarray:
 
     print("Numero de condicion de la matriz = ", cond(A), ",tolerancia = 10**-8, limite =1000 iteraciones") 
+    x1 = array(x1, dtype=float, copy=True)
 
     N = len(b)
     d = array([A[i, i] for i in range(N)])
@@ -269,6 +274,9 @@ def my_jacobi(A: ndarray, b: ndarray, x1: ndarray) -> ndarray:
 
 def my_gaussjordan(A: ndarray, b: ndarray) -> ndarray:
     print("Numero de condicion de la matriz = ", cond(A))
+    A = array(A, dtype=float, copy=True)
+    b = array(b, dtype=float, copy=True)
+
     N = len(b)
 
     if A[0, 0] == 0:                                            # cambiar 1er pivote si es 0
@@ -336,7 +344,11 @@ def inv_solve(A: ndarray, b: ndarray) -> ndarray:
 ############################################################# gauss
 
 def my_gauss(A: ndarray, b: ndarray) -> ndarray:
-    print("Numero de condicion de la matriz = ", cond(A))    
+    print("Numero de condicion de la matriz = ", cond(A))  
+
+    A = array(A, dtype=float, copy=True)
+    b = array(b, dtype=float, copy=True)
+
     N = len(b)
 
     if A[0, 0] == 0:                                            # cambiar 1er pivote si es 0
@@ -387,6 +399,8 @@ def my_gauss(A: ndarray, b: ndarray) -> ndarray:
 
 def my_gauss_seidel(A: ndarray, b: ndarray, x1: ndarray) -> ndarray:
     print("Numero de condicion de la matriz = ", cond(A), ",tolerancia = 10**-8, limite = 1000 iteraciones")
+    x1 = array(x1, dtype=float, copy=True)
+
     N = len(b)
     x2, R = zeros(N), zeros(N)
 

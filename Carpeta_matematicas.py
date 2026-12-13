@@ -94,6 +94,8 @@ def my_inverse(B: ndarray) -> ndarray:    # de los productores de gauss-jordan, 
     elif B.shape[0] != B.shape[1]:
         raise ValueError("Matriz no cuadrada")
 
+    B = array(B, dtype=float, copy=True)
+
     m = B.shape[0]                          # construir una identidad
     I = zeros(B.shape)
     for i in range(m):
@@ -166,6 +168,8 @@ def my_det(A: ndarray) -> float:                               # determinante
     m, n = A.shape
     if m != n:
         raise ValueError("Matriz no cuadrada")
+
+    A = array(A, dtype=float, copy=True)
     
     if m == 1:
         return A[0, 0]
