@@ -261,6 +261,8 @@ def my_jacobi(A: ndarray, b: ndarray, x1: ndarray) -> ndarray:
 
     if rep == max_rep:
         raise ValueError("La solucion no converge en el maximo numero de iteraciones (1000")
+
+    return x2
     
 
 ############################################################### gauss-jordan
